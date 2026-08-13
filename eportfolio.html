@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Remina dela Torre — CTP Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #FBF7EF;
+    --paper-dim: #F3EDDF;
+    --ink: #1E2A2C;
+    --ink-soft: #4A5A57;
+    --rule: #CBBFA0;
+    --gold: #A97A24;
+    --gold-deep: #7C5A19;
+    --red: #9C3B28;
+    --red-soft: #B85541;
+    --sage: #52664F;
+    --sage-deep: #3C4B3A;
+    --display: 'Frank Ruhl Libre', Georgia, serif;
+    --body: 'Karla', -apple-system, sans-serif;
+    --mono: 'Space Mono', monospace;
+    --maxw: 1040px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  a { color: var(--red); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  /* ---------- notebook margin rule, runs the whole page ---------- */
+  .margin-rule{
+    position: fixed;
+    top:0; bottom:0;
+    left: 64px;
+    width: 1px;
+    background: var(--rule);
+    z-index: 1;
+    pointer-events: none;
+  }
+  @media (max-width: 760px){ .margin-rule{ left: 28px; } }
+
+  .wrap{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 40px 0 96px;
+    position: relative;
+  }
+  @media (max-width: 760px){
+    .wrap{ padding: 0 24px 0 52px; }
+  }
+
+  /* ---------- nav ---------- */
+  .topnav{
+    position: sticky; top:0; z-index: 20;
+    background: rgba(251,247,239,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .topnav-inner{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 16px 40px 16px 96px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap: 16px;
+  }
+  @media (max-width: 760px){ .topnav-inner{ padding: 14px 24px 14px 52px; } }
+  .brand{
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    text-decoration:none;
+  }
+  .brand b{ color: var(--ink); }
+  .navlinks{
+    display:flex; gap: 22px; list-style:none; margin:0; padding:0;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+  }
+  .navlinks a{
+    color: var(--ink-soft); text-decoration:none;
+    padding-bottom: 3px; border-bottom: 1px solid transparent;
+  }
+  .navlinks a:hover{ color: var(--red); border-bottom-color: var(--red); }
+  @media (max-width: 620px){ .navlinks{ display:none; } }
+
+  /* ---------- eyebrow / tab labels ---------- */
+  .tab{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sage-deep);
+    background: #E9E4D2;
+    border: 1px solid var(--rule);
+    padding: 5px 12px 5px 10px;
+    border-radius: 2px 10px 10px 2px;
+  }
+  .tab::before{ content:''; width:6px; height:6px; background: var(--red); border-radius:50%; display:inline-block; }
+
+  section{ padding: 96px 0 0; position:relative; }
+  section:last-of-type{ padding-bottom: 80px; }
+
+  h1,h2,h3{ font-family: var(--display); color: var(--ink); margin:0; }
+
+  /* ---------- hero ---------- */
+  .hero{ padding-top: 76px; }
+  .hero h1{
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    line-height: 1.05;
+    font-weight: 700;
+    margin: 22px 0 8px;
+  }
+  .hero .role{
+    font-family: var(--mono);
+    font-size: 15px;
+    color: var(--red);
+    margin: 0 0 26px;
+  }
+  .hero p.lede{
+    max-width: 620px;
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    margin: 0 0 40px;
+  }
+  .hero-stamp{
+    display:flex; flex-wrap:wrap; gap: 14px 34px;
+    border-top: 1px solid var(--rule);
+    padding-top: 22px;
+    margin-top: 10px;
+  }
+  .stamp-item{ font-family: var(--mono); font-size: 12.5px; color: var(--ink-soft); }
+  .stamp-item b{ display:block; font-family: var(--body); font-size: 15px; color: var(--ink); font-weight:700; }
+
+  /* ---------- margin annotation (red pen note) ---------- */
+  .note{
+    position: relative;
+    margin: 34px 0;
+    padding: 4px 0 4px 22px;
+    border-left: 2px solid var(--red-soft);
+    font-family: var(--display);
+    font-style: italic;
+    color: var(--red);
+    font-size: 1.05rem;
+    max-width: 520px;
+  }
+  .note::before{
+    content: '✎';
+    position:absolute; left:-13px; top:2px;
+    background: var(--paper);
+    padding: 0 2px;
+    font-style:normal;
+    color: var(--red);
+  }
+
+  /* ---------- about ---------- */
+  .about-grid{
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px;
+    align-items:start;
+  }
+  @media (max-width: 760px){ .about-grid{ grid-template-columns: 1fr; gap:32px; } }
+  .about-grid h2{ font-size: 2rem; margin-bottom: 18px; }
+  .about-grid p{ color: var(--ink-soft); margin: 0 0 14px; }
+  .ledger{
+    border: 1px solid var(--rule);
+    background: var(--paper-dim);
+    padding: 24px 26px;
+  }
+  .ledger h3{
+    font-family: var(--mono); font-size: 12.5px; text-transform:uppercase;
+    letter-spacing:0.08em; color: var(--sage-deep); margin-bottom: 16px;
+  }
+  .ledger dl{ margin:0; }
+  .ledger .row{
+    display:flex; justify-content:space-between; gap: 12px;
+    padding: 10px 0; border-bottom: 1px dashed var(--rule);
+    font-size: 14.5px;
+  }
+  .ledger .row:last-child{ border-bottom:none; }
+  .ledger dt{ color: var(--ink-soft); }
+  .ledger dd{ margin:0; font-weight:600; text-align:right; }
+
+  /* ---------- journey timeline (lesson-plan style) ---------- */
+  .timeline{ margin-top: 40px; }
+  .tl-item{
+    display:grid; grid-template-columns: 96px 1fr; gap: 24px;
+    border-top: 1px solid var(--rule);
+    padding: 26px 0;
+  }
+  .tl-item:last-child{ border-bottom: 1px solid var(--rule); }
+  .tl-period{ font-family: var(--mono); font-size: 13px; color: var(--red); padding-top:3px; }
+  .tl-body h3{ font-size: 1.25rem; margin-bottom: 6px; font-weight:700; }
+  .tl-body p{ color: var(--ink-soft); margin:0; max-width: 560px; }
+  @media (max-width: 560px){ .tl-item{ grid-template-columns: 1fr; gap:6px; } }
+
+  /* ---------- report card (signature element) ---------- */
+  .reportcard{
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    box-shadow: 6px 6px 0 var(--gold);
+    margin-top: 44px;
+  }
+  .reportcard-head{
+    display:flex; justify-content:space-between; align-items:flex-start;
+    gap: 16px; flex-wrap:wrap;
+    padding: 20px 26px;
+    border-bottom: 1px solid var(--ink);
+    background: var(--paper-dim);
+  }
+  .reportcard-head .title{ font-family: var(--mono); font-size: 12px; letter-spacing:0.1em; text-transform:uppercase; color: var(--sage-deep); }
+  .reportcard-head .title b{ display:block; font-family: var(--display); font-size: 1.3rem; color: var(--ink); text-transform:none; letter-spacing:0; margin-top:4px; }
+  .reportcard-head .seal{
+    font-family: var(--mono); font-size: 12px; color: var(--red);
+    border: 1px solid var(--red); padding: 5px 10px; transform: rotate(-3deg);
+  }
+  .rc-row{
+    display:grid; grid-template-columns: 1fr 120px 1.4fr;
+    gap: 18px; padding: 18px 26px;
+    border-bottom: 1px dashed var(--rule);
+    align-items:start;
+  }
+  .rc-row:last-child{ border-bottom:none; }
+  .rc-subject{ font-weight:700; }
+  .rc-subject span{ display:block; font-family: var(--mono); font-size: 12px; color: var(--ink-soft); font-weight:400; margin-top:3px; }
+  .rc-status{ font-family: var(--mono); font-size: 12.5px; color: var(--sage-deep); }
+  .rc-status.inprogress{ color: var(--red); }
+  .rc-remark{ font-family: var(--display); font-style: italic; color: var(--red); font-size: 0.98rem; }
+  @media (max-width: 620px){
+    .rc-row{ grid-template-columns: 1fr; gap:6px; }
+  }
+
+  /* ---------- philosophy ---------- */
+  .philosophy{
+    background: var(--sage-deep);
+    color: #EFE9D8;
+    margin: 0 -40px 0 -56px;
+    padding: 72px 40px 72px 56px;
+    position: relative;
+  }
+  @media (max-width: 760px){ .philosophy{ margin: 0 -24px 0 -28px; padding: 56px 24px 56px 28px; } }
+  .philosophy .wrap-inner{ max-width: 720px; }
+  .philosophy .tab{ background: rgba(239,233,216,0.1); color:#EFE9D8; border-color: rgba(239,233,216,0.3); }
+  .philosophy .tab::before{ background: #E0B24A; }
+  .philosophy blockquote{
+    font-family: var(--display); font-weight:500; font-style:italic;
+    font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+    line-height:1.35; margin: 26px 0 20px;
+  }
+  .philosophy p{ color: #D8D3BE; }
+
+  /* ---------- gallery ---------- */
+  .gallery-grid{
+    display:grid; grid-template-columns: repeat(3, 1fr);
+    gap: 18px; margin-top: 36px;
+  }
+  @media (max-width: 700px){ .gallery-grid{ grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 460px){ .gallery-grid{ grid-template-columns: 1fr; } }
+  .slot{
+    aspect-ratio: 4/3;
+    border: 1.5px dashed var(--rule);
+    background: var(--paper-dim);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; gap: 8px; padding: 16px;
+  }
+  .slot .plus{ font-family: var(--display); font-size: 1.8rem; color: var(--rule); }
+  .slot span{ font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); letter-spacing:0.03em; }
+
+  /* ---------- contact ---------- */
+  .contact{
+    display:flex; justify-content:space-between; align-items:flex-end; gap: 24px; flex-wrap:wrap;
+    border-top: 1px solid var(--rule); margin-top: 90px; padding-top: 40px;
+  }
+  .contact h2{ font-size: 1.9rem; max-width: 420px; }
+  .contact-links{ display:flex; flex-direction:column; gap: 10px; align-items:flex-end; }
+  .contact-links a{ font-family: var(--mono); font-size: 14px; text-decoration:none; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+  .contact-links a:hover{ border-bottom-color: var(--red); }
+  @media (max-width: 560px){ .contact-links{ align-items:flex-start; } }
+
+  footer{
+    font-family: var(--mono); font-size: 12px; color: var(--ink-soft);
+    padding: 30px 0 50px; border-top: 1px solid var(--rule); margin-top: 50px;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{ opacity:0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  .eyebrow-gap{ margin-bottom: 18px; }
+</style>
+</head>
+<body>
+
+<div class="margin-rule" aria-hidden="true"></div>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="brand" href="#top"><b>R. DELA TORRE</b> · CTP FILE №1</a>
+    <ul class="navlinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#coursework">Coursework</a></li>
+      <li><a href="#philosophy">Philosophy</a></li>
+      <li><a href="#gallery">Artifacts</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+
+  <section class="hero">
+    <span class="tab">Career Track Program · PNU</span>
+    <h1>Remina&nbsp;dela&nbsp;Torre</h1>
+    <p class="role">From the boardroom to the blackboard</p>
+    <p class="lede">An e-portfolio documenting my journey through the Career Track Program at Philippine Normal University — where an Executive MBA and years in business are being put toward a new classroom, one lesson at a time.</p>
+
+    <div class="hero-stamp">
+      <div class="stamp-item"><b>EMBA</b>Business &amp; management background</div>
+      <div class="stamp-item"><b>CTP, PNU</b>Currently enrolled</div>
+      <div class="stamp-item"><b>Goal</b>Public high school teaching</div>
+    </div>
+  </section>
+
+  <section id="about" class="reveal">
+    <span class="tab">01 · About</span>
+    <div class="about-grid" style="margin-top:22px;">
+      <div>
+        <h2>Why I'm here</h2>
+        <p>I spent years building a career in business, culminating in an Executive MBA. That path taught me how to lead, plan, and make decisions under pressure — but it also pointed me toward a question I couldn't put down: what would it mean to bring all of that into a classroom instead of a boardroom?</p>
+        <p>The Career Track Program at Philippine Normal University is how I'm answering that question. It's a second foundation — built specifically for people crossing over from other professions into teaching — and this portfolio is where I'm keeping the record of that crossing.</p>
+        <p>I'm not teaching yet. I'm preparing to: working toward a place at the front of a public high school classroom, where the same instincts for structure and clarity I built in business can serve students instead of shareholders.</p>
+        <div class="note">Business gave me the discipline. Teaching is asking me for something more — patience, presence, and a different definition of results.</div>
+      </div>
+      <div class="ledger">
+        <h3>Candidate record</h3>
+        <dl>
+          <div class="row"><dt>Name</dt><dd>Remina dela Torre</dd></div>
+          <div class="row"><dt>Prior credential</dt><dd>EMBA</dd></div>
+          <div class="row"><dt>Program</dt><dd>Career Track Program</dd></div>
+          <div class="row"><dt>Institution</dt><dd>Philippine Normal University</dd></div>
+          <div class="row"><dt>Current course</dt><dd>Educ 3</dd></div>
+          <div class="row"><dt>Target placement</dt><dd>Public high school</dd></div>
+          <div class="row"><dt>Status</dt><dd>In progress</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey" class="reveal">
+    <span class="tab">02 · My Journey</span>
+    <h2 style="margin-top:22px; font-size:2rem;">Notes from the transition</h2>
+    <p style="color:var(--ink-soft); max-width:560px;">A running log of the program as I move through it — replace or extend each entry as new terms and milestones come up.</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-period">STAGE 01</div>
+        <div class="tl-body">
+          <h3>Deciding to cross over</h3>
+          <p>After completing the EMBA, weighing a shift from business into education — and choosing PNU's Career Track Program as the route in.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">STAGE 02</div>
+        <div class="tl-body">
+          <h3>Enrolling in the CTP</h3>
+          <p>Starting the program's coursework, beginning with the foundations of teaching theory and practice.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">IN PROGRESS</div>
+        <div class="tl-body">
+          <h3>Educ 3 — Principles and Methods of Teaching</h3>
+          <p>Currently working through Educ 3 under Prof. John Albert R. Dela Rosa — building the pedagogical toolkit this portfolio will keep growing around.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">AHEAD</div>
+        <div class="tl-body">
+          <h3>Toward the classroom</h3>
+          <p>Remaining coursework, practicum, and certification — working toward a position teaching in a public high school.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="coursework" class="reveal">
+    <span class="tab">03 · Coursework &amp; Reflections</span>
+    <h2 style="margin-top:22px; font-size:2rem;">The record so far</h2>
+    <p style="color:var(--ink-soft); max-width:560px;">Each course gets its own row here as the program continues — outputs, reflections, and instructor feedback can all live behind these entries.</p>
+
+    <div class="reportcard">
+      <div class="reportcard-head">
+        <div class="title">Career Track Program<b>Coursework Report</b></div>
+        <div class="seal">CTP · PNU</div>
+      </div>
+
+      <div class="rc-row">
+        <div class="rc-subject">Educ 3<span>Principles and Methods of Teaching</span></div>
+        <div class="rc-status inprogress">In Progress</div>
+        <div class="rc-remark">"Add your reflection on this course here."</div>
+      </div>
+      <div class="rc-row">
+        <div class="rc-subject">Foundations Coursework<span>Program orientation &amp; theory</span></div>
+        <div class="rc-status">Completed</div>
+        <div class="rc-remark">"Add a note on what this stage taught you."</div>
+      </div>
+      <div class="rc-row">
+        <div class="rc-subject">Practicum<span>Classroom application</span></div>
+        <div class="rc-status inprogress">Upcoming</div>
+        <div class="rc-remark">"Reserved for when this begins."</div>
+      </div>
+    </div>
+    <div class="note" style="margin-top:34px;">This report card is meant to fill in as the program does — each finished course becomes one more row, one more remark in the margin.</div>
+  </section>
+
+</div>
+
+<section id="philosophy" class="reveal">
+  <div class="philosophy">
+    <div class="wrap-inner">
+      <span class="tab">04 · Teaching Philosophy</span>
+      <blockquote>"I want to bring a boardroom's discipline into a classroom's patience — structure enough to guide, and enough warmth to be worth following."</blockquote>
+      <p>This is a starting statement, not a finished one. As coursework, practicum, and real students shape my thinking, this section is meant to be rewritten — a philosophy that grows more specific the closer I get to my own classroom.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <section id="gallery" class="reveal">
+    <span class="tab">05 · Artifacts</span>
+    <h2 style="margin-top:22px; font-size:2rem;">Gallery</h2>
+    <p style="color:var(--ink-soft); max-width:560px;">A place to keep certificates, submitted outputs, and photos from the program. Swap each slot below for your own image as the collection grows.</p>
+
+    <div class="gallery-grid">
+      <div class="slot"><span class="plus">+</span><span>CTP ENROLLMENT<br>CERTIFICATE</span></div>
+      <div class="slot"><span class="plus">+</span><span>EDUC 3<br>SAMPLE OUTPUT</span></div>
+      <div class="slot"><span class="plus">+</span><span>PROGRAM<br>PHOTO</span></div>
+      <div class="slot"><span class="plus">+</span><span>EMBA<br>DIPLOMA</span></div>
+      <div class="slot"><span class="plus">+</span><span>WORKSHOP OR<br>SEMINAR PROOF</span></div>
+      <div class="slot"><span class="plus">+</span><span>ADD YOUR<br>OWN ARTIFACT</span></div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <div class="contact">
+      <h2>Following along, or want to reach out about this journey?</h2>
+      <div class="contact-links">
+        <a href="mailto:your.email@example.com">your.email@example.com</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Remina dela Torre — CTP Journey · Career Track Program, Philippine Normal University · Built as a living record, updated as the program continues.
+  </footer>
+</div>
+
+<script>
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  items.forEach(i=>io.observe(i));
+</script>
+
+</body>
+</html>
